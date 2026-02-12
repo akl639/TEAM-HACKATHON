@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEAM HACKPHILANTHROPY - Elite Cyber Collective</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            color: #0ff;
+            overflow-x: hidden;
+            background: #000;
+            cursor: none;
+        }
+
+        /* HEXAGON CURSOR FROM FILE 1 */
+        .cursor-follower {
+            position: fixed;
+            width: 50px;
+            height: 50px;
+            pointer-events: none;
+            z-index: 99999;
+            transition: transform 0.2s ease;
+            will-change: transform;
+        }
+
+        .cursor-follower::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            border: 3px solid #00ff88;
+            clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+            box-shadow: 0 0 30px #00ff88, inset 0 0 20px rgba(0, 255, 136, 0.3);
+            animation: hexagonRotate 4s linear infinite;
+        }
+
+        @keyframes hexagonRotate {
+            0% {
+                transform: rotate(0deg) scale(1);
+            }
+
+            50% {
+                transform: rotate(180deg) scale(1.2);
+            }
+
+            100% {
+                transform: rotate(360deg) scale(1);
+            }
+        }
+
+        .cursor-dot {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: linear-gradient(135deg, #00ff88, #00d4ff);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 99999;
+            box-shadow: 0 0 20px #00ff88, 0 0 40px #00d4ff;
+            will-change: transform;
+        }
+
+        /* PARTICLE NETWORK BACKGROUND FROM FILE 1 */
+        .background-3d {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: radial-gradient(ellipse at top, #0a1828 0%, #000000 50%, #0d0221 100%);
+            overflow: hidden;
+        }
+
+        .grid-3d {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background-image:
+                linear-gradient(rgba(0, 255, 136, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 136, 0.08) 1px, transparent 1px);
+            background-size: 80px 80px;
+            transform: rotateX(60deg) rotateZ(45deg);
+            animation: grid3dMove 25s linear infinite;
+        }
+
+        @keyframes grid3dMove {
+            0% {
+                transform: rotateX(60deg) rotateZ(45deg) translateZ(0);
+            }
+
+            100% {
+                transform: rotateX(60deg) rotateZ(45deg) translateZ(120px);
+            }
+        }
+
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(138, 43, 226, 0.1));
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            animation: floatShape 20s ease-in-out infinite;
+        }
+
+        .shape:nth-child(1) {
+            width: 100px;
+            height: 100px;
+            top: 10%;
+            left: 10%;
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+        }
+
+        .shape:nth-child(2) {
+            width: 80px;
+            height: 80px;
+            top: 60%;
+            right: 15%;
+            clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+            animation-delay: -5s;
+        }
+
+        @keyframes floatShape {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.3;
+            }
+
+            50% {
+                transform: translateY(-60px) rotate(180deg);
+                opacity: 0.6;
+            }
+        }
+
+        /* 3D HACKING VISUALIZATION */
+        .hack-visualization {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.15;
+        }
+
+        .data-stream {
+            position: absolute;
+            width: 2px;
+            height: 100px;
+            background: linear-gradient(180deg, transparent, #0ff, transparent);
+            animation: dataFlow linear infinite;
+        }
+
+        @keyframes dataFlow {
+            0% {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+
+        /* OPENING ANIMATION */
+        #opening-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cyber-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 6vw, 4rem);
+            font-weight: 900;
+            color: #0ff;
+            text-transform: uppercase;
+            letter-spacing: clamp(5px, 2vw, 10px);
+            animation: logoExplode 1.5s ease-out;
+            text-shadow: 0 0 30px #0ff, 0 0 60px #0ff;
+        }
+
+        @keyframes logoExplode {
+            0% {
+                opacity: 0;
+                transform: scale(0.5);
+                filter: blur(20px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+                filter: blur(0);
+            }
+        }
+
+        .loading-circle {
+            width: 80px;
+            height: 80px;
+            border: 4px solid rgba(0, 255, 255, 0.1);
+            border-top: 4px solid #0ff;
+            border-radius: 50%;
+            animation: spinCircle 1s linear infinite;
+            margin: 30px auto;
+        }
+
+        @keyframes spinCircle {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loading-text {
+            font-size: clamp(0.8rem, 2vw, 1.2rem);
+            margin-top: 15px;
+            color: #0ff;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        #opening-screen.hidden {
+            animation: fadeOut 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeOut {
+            0% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+            }
+        }
+
+        /* SKULL LOGO IN HEADER */
+        .nav-logo {
+            position: absolute;
+            left: 30px;
+            font-size: 2.5rem;
+            animation: skullRotate 4s ease-in-out infinite;
+            cursor: pointer;
+            filter: drop-shadow(0 0 15px #0ff);
+        }
+
+        @keyframes skullRotate {
+
+            0%,
+            100% {
+                transform: rotateY(0deg) scale(1);
+                filter: drop-shadow(0 0 15px #0ff);
+            }
+
+            25% {
+                transform: rotateY(90deg) scale(1.1);
+                filter: drop-shadow(0 0 20px #f0f);
+            }
+
+            50% {
+                transform: rotateY(180deg) scale(1.2);
+                filter: drop-shadow(0 0 25px #0ff);
+            }
+
+            75% {
+                transform: rotateY(270deg) scale(1.1);
+                filter: drop-shadow(0 0 20px #f0f);
+            }
+        }
+
+        /* NAVIGATION FROM FILE 1 */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px 0;
+            background: linear-gradient(135deg, rgba(10, 24, 40, 0.95), rgba(13, 2, 33, 0.95));
+            backdrop-filter: blur(20px);
+            border-bottom: 2px solid;
+            border-image: linear-gradient(90deg, #00ff88, #8a2be2, #00d4ff) 1;
+            gap: 5px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .nav.visible {
+            opacity: 1;
+        }
+
+        .nav a {
+            color: #00ff88;
+            text-decoration: none;
+            padding: 10px 16px;
+            background: rgba(0, 255, 136, 0.05);
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .nav a:hover {
+            border-color: #00ff88;
+            color: #fff;
+            box-shadow: 0 0 25px rgba(0, 255, 136, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* PREMIUM SCROLL ANIMATIONS */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(100px);
+            transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scroll-fade-in {
+            opacity: 0;
+            transform: translateY(80px) scale(0.95);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .scroll-fade-in.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .scroll-slide-left {
+            opacity: 0;
+            transform: translateX(-120px) rotateY(-15deg);
+            transition: all 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .scroll-slide-left.visible {
+            opacity: 1;
+            transform: translateX(0) rotateY(0deg);
+        }
+
+        .scroll-slide-right {
+            opacity: 0;
+            transform: translateX(120px) rotateY(15deg);
+            transition: all 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .scroll-slide-right.visible {
+            opacity: 1;
+            transform: translateX(0) rotateY(0deg);
+        }
+
+        .scroll-zoom-in {
+            opacity: 0;
+            transform: scale(0.7) rotateX(20deg);
+            transition: all 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .scroll-zoom-in.visible {
+            opacity: 1;
+            transform: scale(1) rotateX(0deg);
+        }
+
+        .scroll-flip {
+            opacity: 0;
+            transform: perspective(1000px) rotateX(-90deg);
+            transform-origin: center bottom;
+            transition: all 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .scroll-flip.visible {
+            opacity: 1;
+            transform: perspective(1000px) rotateX(0deg);
+        }
+
+        /* Stagger effect for cards */
+        .scroll-stagger-1 {
+            transition-delay: 0.1s;
+        }
+
+        .scroll-stagger-2 {
+            transition-delay: 0.2s;
+        }
+
+        .scroll-stagger-3 {
+            transition-delay: 0.3s;
+        }
+
+        .scroll-stagger-4 {
+            transition-delay: 0.4s;
+        }
+
+        .scroll-stagger-5 {
+            transition-delay: 0.5s;
+        }
+
+        .scroll-stagger-6 {
+            transition-delay: 0.6s;
+        }
+
+        /* SECTIONS */
+        section {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 150px 60px;
+            z-index: 10;
+        }
+
+        .content {
+            position: relative;
+            max-width: 1600px;
+            width: 100%;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 5.5rem);
+            font-weight: 900;
+            text-shadow: 0 0 30px #00ff88;
+            margin-bottom: 40px;
+            letter-spacing: 10px;
+            background: linear-gradient(135deg, #00ff88, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 5vw, 4rem);
+            margin-bottom: 60px;
+            color: #8a2be2;
+            text-shadow: 0 0 40px #8a2be2;
+            font-weight: 900;
+            letter-spacing: 8px;
+        }
+
+        p {
+            font-size: clamp(1rem, 1.8vw, 1.3rem);
+            line-height: 1.8;
+            margin-bottom: 30px;
+            color: #fff;
+            font-weight: 300;
+        }
+
+        /* GLASS MORPHISM ABOUT BOX FROM FILE 1 */
+        .about-box {
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.05), rgba(138, 43, 226, 0.08), rgba(0, 212, 255, 0.05));
+            border: 2px solid rgba(0, 255, 136, 0.3);
+            border-radius: 25px;
+            padding: 60px;
+            backdrop-filter: blur(20px) saturate(180%);
+            box-shadow: 0 8px 32px rgba(0, 255, 136, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .about-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.1), transparent);
+            transition: left 0.7s ease;
+        }
+
+        .about-box:hover::before {
+            left: 100%;
+        }
+
+        .about-box:hover {
+            border-color: rgba(138, 43, 226, 0.5);
+            box-shadow: 0 12px 48px rgba(0, 255, 136, 0.25);
+            transform: translateY(-5px);
+        }
+
+        .about-box h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            color: #00ff88;
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-box p {
+            font-size: 1.25rem;
+            line-height: 1.9;
+            position: relative;
+            z-index: 1;
+            color: #fff;
+        }
+
+        /* ARSENAL CARDS */
+        .arsenal-card {
+            padding: 30px 25px;
+            background: rgba(0, 30, 50, 0.7);
+            border: 3px solid #0ff;
+            border-radius: 12px;
+            backdrop-filter: blur(15px);
+            transition: all 0.4s;
+            text-align: center;
+        }
+
+        .arsenal-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 20px 60px rgba(0, 255, 255, 0.5);
+            border-color: #f0f;
+        }
+
+        .arsenal-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 15px #0ff);
+        }
+
+        /* MISSION BOXES */
+        .mission-box {
+            padding: 30px 25px;
+            background: rgba(0, 30, 50, 0.7);
+            border: 3px solid #0ff;
+            border-radius: 12px;
+            backdrop-filter: blur(15px);
+            transition: all 0.4s;
+            position: relative;
+        }
+
+        .mission-box:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 70px rgba(0, 255, 255, 0.5);
+            border-color: #f0f;
+        }
+
+        .mission-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: rgba(0, 255, 255, 0.2);
+            position: absolute;
+            top: 15px;
+            right: 20px;
+        }
+
+        /* TEAM - 3 PER ROW */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 60px;
+            margin-top: 80px;
+        }
+
+        .team-member {
+            position: relative;
+            height: 700px;
+            background: rgba(0, 30, 40, 0.7);
+            border: 4px solid #0ff;
+            overflow: hidden;
+            transition: all 0.5s;
+            backdrop-filter: blur(15px);
+            cursor: pointer;
+        }
+
+        .team-member:hover {
+            transform: translateY(-20px) scale(1.03);
+            box-shadow: 0 30px 70px rgba(0, 255, 255, 0.5);
+            border-color: #f0f;
+        }
+
+        .member-front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.5s;
+            padding: 40px;
+        }
+
+        .team-member:hover .member-front {
+            opacity: 0;
+        }
+
+        .member-photo {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #0ff, #f0f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            font-weight: 900;
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 35px;
+            border: 6px solid #0ff;
+            box-shadow: 0 0 50px #0ff;
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+        }
+
+        .member-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: #0ff;
+            margin-bottom: 20px;
+            text-shadow: 0 0 25px #0ff;
+            letter-spacing: 2px;
+        }
+
+        .member-role {
+            font-size: 1.2rem;
+            color: #f0f;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 15px #f0f;
+        }
+
+        .member-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            opacity: 0;
+            transition: all 0.5s;
+            background: rgba(0, 0, 0, 0.95);
+            overflow-y: auto;
+        }
+
+        .team-member:hover .member-back {
+            opacity: 1;
+        }
+
+        .member-photo-small {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, #0ff, #f0f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 900;
+            font-family: 'Orbitron', sans-serif;
+            margin: 0 auto 25px;
+            border: 5px solid #f0f;
+            box-shadow: 0 0 40px #f0f;
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+        }
+
+        .member-back h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            color: #f0f;
+            text-align: center;
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px #f0f;
+        }
+
+        .member-back > p {
+            text-align: center;
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            color: #0ff;
+        }
+
+        .skills {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .skills li {
+            padding: 10px 18px;
+            font-size: 1rem;
+            border-left: 4px solid #0ff;
+            margin: 10px 0;
+            background: rgba(0, 255, 255, 0.15);
+            transition: all 0.3s;
+            color: #fff;
+        }
+
+        .skills li:hover {
+            background: rgba(0, 255, 255, 0.3);
+            transform: translateX(10px);
+        }
+
+        /* ========== GMAIL CONTACT IN MEMBER BACK ========== */
+        .member-gmail {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 18px;
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(0, 255, 255, 0.4);
+            border-radius: 8px;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .member-gmail:hover {
+            background: rgba(0, 255, 255, 0.15);
+            border-color: #0ff;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .member-gmail .gmail-icon {
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .member-gmail .gmail-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.65rem;
+            color: #0ff;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .member-gmail .gmail-address {
+            font-size: 0.85rem;
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 500;
+        }
+
+        /* OPTIMIZED 3D PROJECTS */
+        .projects-3d-container {
+            width: 100%;
+            height: 700px;
+            margin: 80px auto;
+            perspective: 2000px;
+            position: relative;
+        }
+
+        .projects-carousel {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            animation: rotate360 40s linear infinite;
+        }
+
+        @keyframes rotate360 {
+            from {
+                transform: rotateY(0deg);
+            }
+
+            to {
+                transform: rotateY(360deg);
+            }
+        }
+
+        .projects-carousel:hover {
+            animation-play-state: paused;
+        }
+
+        .project-card-3d {
+            position: absolute;
+            width: 400px;
+            height: 500px;
+            left: 50%;
+            top: 50%;
+            margin-left: -200px;
+            margin-top: -250px;
+            padding: 40px;
+            background: rgba(30, 0, 50, 0.9);
+            border: 3px solid #f0f;
+            border-radius: 12px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+            transition: all 0.3s;
+        }
+
+        .project-card-3d:hover {
+            border-color: #0ff;
+            box-shadow: 0 25px 80px rgba(0, 255, 255, 0.4);
+        }
+
+        .project-card-3d h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: #f0f;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            text-shadow: 0 0 25px #f0f;
+        }
+
+        .project-card-3d p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .project-card-3d:nth-child(1) {
+            transform: rotateY(0deg) translateZ(700px);
+        }
+
+        .project-card-3d:nth-child(2) {
+            transform: rotateY(90deg) translateZ(700px);
+        }
+
+        .project-card-3d:nth-child(3) {
+            transform: rotateY(180deg) translateZ(700px);
+        }
+
+        .project-card-3d:nth-child(4) {
+            transform: rotateY(270deg) translateZ(700px);
+        }
+
+        /* EXPLORE MORE BUTTON */
+        .explore-more-btn {
+            display: block;
+            margin: 60px auto;
+            padding: 18px 45px;
+            background: transparent;
+            border: 4px solid #0ff;
+            color: #0ff;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.4s;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            max-width: 450px;
+        }
+
+        .explore-more-btn:hover {
+            background: rgba(0, 255, 255, 0.3);
+            box-shadow: 0 0 50px #0ff;
+            transform: translateY(-5px);
+        }
+
+        /* EXPANDED PROJECTS GRID */
+        .expanded-projects {
+            display: none;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 50px;
+            margin-top: 80px;
+            animation: fadeInProjects 0.6s ease;
+        }
+
+        .expanded-projects.show {
+            display: grid;
+        }
+
+        @keyframes fadeInProjects {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .project-card-static {
+            padding: 25px;
+            background: rgba(30, 0, 50, 0.8);
+            border: 3px solid #0ff;
+            border-radius: 12px;
+            transition: all 0.3s;
+            backdrop-filter: blur(15px);
+        }
+
+        .project-card-static:hover {
+            border-color: #f0f;
+            transform: translateY(-12px);
+            box-shadow: 0 15px 50px rgba(255, 0, 255, 0.4);
+        }
+
+        .project-card-static h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: #0ff;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .project-card-static p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* TIMELINE */
+        .timeline-item {
+            position: relative;
+            margin: 80px 0;
+            padding: 40px;
+            background: rgba(0, 30, 50, 0.7);
+            border: 4px solid #0ff;
+            backdrop-filter: blur(15px);
+            transition: all 0.5s;
+        }
+
+        .timeline-item:nth-child(even) {
+            margin-left: auto;
+            margin-right: 0;
+            width: 85%;
+        }
+
+        .timeline-item:nth-child(odd) {
+            width: 80%;
+        }
+
+        .timeline-item:hover {
+            background: rgba(0, 255, 255, 0.2);
+            box-shadow: 0 25px 70px rgba(0, 255, 255, 0.4);
+            transform: scale(1.03);
+            border-color: #f0f;
+        }
+
+        .timeline-year {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            color: #f0f;
+            margin-bottom: 20px;
+            text-shadow: 0 0 40px #f0f;
+            font-weight: 900;
+        }
+
+        .timeline-item h3 {
+            font-size: 2rem;
+            color: #0ff;
+            margin-bottom: 20px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* CONTACT FORM */
+        .contact-form {
+            max-width: 800px;
+            margin: 80px auto;
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 18px;
+            background: rgba(0, 30, 50, 0.7);
+            border: 3px solid #0ff;
+            color: #0ff;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1rem;
+            backdrop-filter: blur(15px);
+            transition: all 0.3s;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.6);
+            border-color: #f0f;
+        }
+
+        button {
+            width: 100%;
+            padding: 18px;
+            background: transparent;
+            border: 4px solid #0ff;
+            color: #0ff;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.4s;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+
+        button:hover {
+            background: rgba(0, 255, 255, 0.3);
+            box-shadow: 0 0 50px #0ff;
+            transform: translateY(-5px);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1400px) {
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .expanded-projects {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            #arsenal .content>div {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+
+            #mission .content>div {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                cursor: auto;
+            }
+
+            .cursor-follower,
+            .cursor-dot {
+                display: none;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .expanded-projects {
+                grid-template-columns: 1fr;
+            }
+
+            #arsenal .content>div {
+                grid-template-columns: 1fr !important;
+            }
+
+            #mission .content>div {
+                grid-template-columns: 1fr !important;
+            }
+
+            .nav {
+                flex-wrap: wrap;
+                padding: 10px;
+            }
+
+            .nav-logo {
+                position: static;
+                margin-bottom: 10px;
+            }
+
+            .nav a {
+                padding: 8px 12px;
+                font-size: 0.7rem;
+            }
+
+            section {
+                padding: 100px 25px;
+            }
+
+            .timeline-item {
+                width: 100% !important;
+                margin-left: 0 !important;
+                margin-right: 0 !important;
+            }
+
+            .projects-3d-container {
+                height: 550px;
+            }
+
+            .project-card-3d {
+                width: 300px;
+                height: 450px;
+                margin-left: -150px;
+                margin-top: -225px;
+            }
+
+            .member-photo {
+                width: 250px;
+                height: 250px;
+            }
+
+            .about-box {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEXAGON CURSOR -->
+    <div class="cursor-follower"></div>
+    <div class="cursor-dot"></div>
+
+    <!-- PARTICLE NETWORK BACKGROUND -->
+    <div class="background-3d">
+        <div class="grid-3d"></div>
+        <div class="floating-shapes">
+            <div class="shape"></div>
+            <div class="shape"></div>
+        </div>
+    </div>
+
+    <!-- 3D HACKING VISUALIZATION -->
+    <div class="hack-visualization" id="hackViz"></div>
+
+    <!-- OPENING ANIMATION -->
+    <div id="opening-screen">
+        <div style="text-align: center;">
+            <div class="cyber-logo">HACKPHILANTHROPY</div>
+            <div class="loading-circle"></div>
+            <div class="loading-text">INITIALIZING SYSTEMS...</div>
+        </div>
+    </div>
+
+    <!-- NAVIGATION WITH SKULL LOGO -->
+    <nav class="nav">
+        <div class="nav-logo">💀</div>
+        <a href="#home">HOME</a>
+        <a href="#mission">MISSION</a>
+        <a href="#about">ABOUT</a>
+        <a href="#arsenal">ARSENAL</a>
+        <a href="#team">TEAM</a>
+        <a href="#journey">JOURNEY</a>
+        <a href="#projects">PROJECTS</a>
+        <a href="#contact">CONTACT</a>
+        <a href="#join">JOIN US</a>
+    </nav>
+
+    <!-- HOME SECTION -->
+    <section id="home">
+        <div class="content scroll-reveal">
+            <h1>HACKPHILANTHROPY</h1>
+            <p style="font-size: 1.6rem; color: #00ff88; text-shadow: 0 0 25px #00ff88;">Built with 💚 for humanity //
+                Powered by caffeine and code</p>
+            <p style="font-size: 1.5rem; color: #8a2be2; margin-top: 30px;">WE DON'T JUST BREAK SYSTEMS. WE BUILD THE
+                FUTURE.</p>
+        </div>
+    </section>
+
+    <!-- MISSION SECTION -->
+    <section id="mission" style="min-height: 140vh;">
+        <div class="content scroll-fade-in">
+            <h2>OUR MISSION</h2>
+            <p style="font-size: 1.5rem; line-height: 2; text-align: center; margin-bottom: 80px;">At TEAM
+                HACKPHILANTHROPY, we are not your typical hackers. We are digital warriors with a conscience, wielding
+                our expertise to protect the vulnerable and expose the corrupt.</p>
+
+            <!-- 8 MISSION POINTS IN BOXES -->
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; margin-top: 60px;">
+                <div class="mission-box scroll-flip scroll-stagger-1">
+                    <div class="mission-number">01</div>
+                    <h3
+                        style="font-family: 'Orbitron', sans-serif; font-size: 1.5rem; color: #0ff; margin-bottom: 20px; text-shadow: 0 0 25px #0ff;">
+                        PROTECT THE VULNERABLE</h3>
+                    <p style="font-size: 1.1rem; line-height: 1.8;">We dedicate our skills to safeguarding those who
+                        cannot protect themselves—NGOs, activists, journalists, and humanitarian organizations facing
+                        digital threats.</p>
+                </div>
+
+                <div class="mission-box scroll-flip scroll-stagger-2">
+                    <div class="mission-number">02</div>
+                    <h3
+                        style="font-family: 'Orbitron', sans-serif; font-size: 1.5rem; color: #0ff; margin-bottom: 20px; text-shadow: 0 0 25px #0ff;">
+                        EXPOSE CORRUPTION</h3>
+                    <p style="font-size: 1.1rem; line-height: 1.8;">We penetrate systems not for personal gain, but to
+                        uncover wrongdoing, expose data breaches, and hold the powerful accountable for their digital
+                        crimes.</p>
+                </div>
+
+                <div class="mission-box scroll-flip scroll-stagger-3">
+                    <div class="mission-number">03</div>
+                    <h3
+                        style="font-family: 'Orbitron', sans-serif; font-size: 1.5rem; color: #0ff; margin-bottom: 20px; text-shadow: 0 0 25px #0ff;">
+                        ETHICAL INNOVATION</h3>
+                    <p style="font-size: 1.1rem; line-height: 1.8;">We develop cutting-edge security tools and
+                        open-source solutions that empower the global community to defend against cyber threats.</p>
+                </div>
+
+                <div class="mission-box scroll-flip scroll-stagger-4">
+                    <div class="mission-number">04</div>
+                    <h3
+                        style="font-family: 'Orbitron', sans-serif; font-size: 1.5rem; color: #0ff; margin-bottom: 20px; text-shadow: 0 0 25px #0ff;">
+                        EDUCATION & TRAINING</h3>
+                    <p style="font-size: 1.1rem; line-height: 1.8;">We train the next generation of ethical hackers,
+                        sharing knowledge and creating a community dedicated to using their skills for good.</p>
+                </div>
+
+                <div class="mission-box scroll-flip scroll-stagger-5">
+                    <div class="mission-number">05</div>
+                    <h3
+                        style="font-family: 'Orbitron', sans-serif; font-size: 1.5rem; color: #0ff; margin-bottom: 20px; text-shadow: 0 0 25px #0ff;">
+                        ZERO-DAY RESEARCH</h3>
+                    <p style="font-size: 1.1rem; line-height: 1.8;">We discover critical vulnerabilities before
+                        malicious actors can exploit them, responsibly disclosing findings to protect millions of users
+                        worldwide.</p>
+                </div>
+
+                <div class="mission-box scroll-flip scroll-stagger-6">
+                    <div class="mission-number">06</div>
+                    <h3
+                        style="font-family: 'Orbitron', sans-serif; font-size: 1.5rem; color: #0ff; margin-bottom: 20px; text-shadow: 0 0 25px #0ff;">
+                        RAPID RESPONSE</h3>
+                    <p style="font-size: 1.1rem; line-height: 1.8;">When cyber emergencies strike, we deploy
+                        immediately—securing breached systems, recovering data, and neutralizing threats within hours.
+                    </p>
+                </div>
+
+                <div class="mission-box scroll-flip scroll-stagger-1">
+                    <div class="mission-number">07</div>
+                    <h3
+                        style="font-family: 'Orbitron', sans-serif; font-size: 1.5rem; color: #0ff; margin-bottom: 20px; text-shadow: 0 0 25px #0ff;">
+                        GLOBAL COLLABORATION</h3>
+                    <p style="font-size: 1.1rem; line-height: 1.8;">We work with governments, organizations, and
+                        security researchers worldwide to create a united front against cybercrime and digital
+                        oppression.</p>
+                </div>
+
+                <div class="mission-box scroll-flip scroll-stagger-2">
+                    <div class="mission-number">08</div>
+                    <h3
+                        style="font-family: 'Orbitron', sans-serif; font-size: 1.5rem; color: #0ff; margin-bottom: 20px; text-shadow: 0 0 25px #0ff;">
+                        FUTURE-PROOF SECURITY</h3>
+                    <p style="font-size: 1.1rem; line-height: 1.8;">We develop quantum-resistant encryption and
+                        AI-powered defenses, ensuring security infrastructure remains unbreakable for decades to come.
+                    </p>
+                </div>
+            </div>
+
+            <p style="margin-top: 80px; font-size: 2rem; color: #f0f; text-shadow: 0 0 35px #f0f; font-family: 'Orbitron', sans-serif; text-align: center;"
+                class="scroll-zoom-in">"THE MOST DANGEROUS HACKERS ARE THOSE WHO CHOOSE TO DO GOOD."</p>
+            <p style="margin-top: 50px; font-size: 1.7rem; color: #0ff; text-shadow: 0 0 25px #0ff; font-family: 'Orbitron', sans-serif; text-align: center;"
+                class="scroll-zoom-in">&lt;/&gt; CODE FOR HUMANITY</p>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION WITH GLASS MORPHISM BOX -->
+    <section id="about" style="min-height: 100vh;">
+        <div class="content scroll-slide-right">
+            <h2>WHO WE ARE?</h2>
+
+            <div class="about-box">
+                <h3>⚡ THE DIGITAL GUARDIANS ⚡</h3>
+
+                <p style="font-size: 1.25rem; line-height: 1.9;">Founded by the legendary hacker <strong
+                        style="color: #00ff88;">Koushik Barman</strong>, HACKPHILANTHROPY emerged from the shadows to
+                    redefine what it means to be elite in the cyber world.</p>
+
+                <p style="font-size: 1.25rem; line-height: 1.9;">We are <strong style="color: #8a2be2;">six
+                        specialists</strong>, each a master of their domain. Together, we form an unstoppable force
+                    dedicated to ethical hacking, cybersecurity innovation, and protecting those who cannot protect
+                    themselves.</p>
+
+                <p style="font-size: 1.25rem; line-height: 1.9;">From exposing corporate data breaches to securing
+                    critical infrastructure for humanitarian organizations, our work has <strong
+                        style="color: #00ff88;">saved millions</strong> and redefined the boundaries of what hackers can
+                    achieve when united by purpose.</p>
+
+                <p style="font-size: 1.25rem; line-height: 1.9;">We operate in the grey areas where technology meets
+                    morality, where skill meets responsibility. We are not just hackers—we are <strong
+                        style="color: #8a2be2;">guardians of the digital realm</strong>, protectors of those who need it
+                    most, and architects of a more secure tomorrow.</p>
+
+                <p style="font-size: 1.25rem; line-height: 1.9; margin-bottom: 0;">Every line of code we write, every
+                    system we breach, every vulnerability we patch—<strong style="color: #00ff88;">it all serves
+                        humanity</strong>. This is not just our work. This is our calling.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ARSENAL SECTION -->
+    <section id="arsenal" style="min-height: 120vh;">
+        <div class="content scroll-zoom-in">
+            <h2>OUR ARSENAL</h2>
+            <p
+                style="text-align: center; font-size: 1.6rem; margin-bottom: 80px; color: #0ff; text-shadow: 0 0 25px #0ff;">
+                THE WEAPONS WE WIELD IN THE DIGITAL BATTLEFIELD</p>
+
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 50px; margin-top: 80px;">
+                <div class="arsenal-card scroll-fade-in scroll-stagger-1">
+                    <div class="arsenal-icon">⚛️</div>
+                    <h3
+                        style="font-family: 'Orbitron', sans-serif; font-size: 1.7rem; color: #0ff; margin-bottom: 20px; text-shadow: 0 0 25px #0ff;">
+                        REACT</h3>
+                    <p style="font-size: 1.15rem;">Lightning-fast UI that adapts to any threat scenario in real-time.
+                    </p>
+                </div>
+
+                <div class="arsenal-card scroll-fade-in scroll-stagger-2">
+                    <div class="arsenal-icon">🟢</div>
+                    <h3
+                        style="font-family: 'Orbitron', sans-serif; font-size: 1.7rem; color: #0ff; margin-bottom: 20px; text-shadow: 0 0 25px #0ff;">
+                        NODE.JS</h3>
+                    <p style="font-size: 1.15rem;">Asynchronous power for handling millions of concurrent operations.
+                    </p>
+                </div>
+
+                <div class="arsenal-card scroll-fade-in scroll-stagger-3">
+                    <div class="arsenal-icon">🐍</div>
+                    <h3
+                        style="font-family: 'Orbitron', sans-serif; font-size: 1.7rem; color: #0ff; margin-bottom: 20px; text-shadow: 0 0 25px #0ff;">
+                        PYTHON</h3>
+                    <p style="font-size: 1.15rem;">The versatile weapon for automation, scripting, and rapid deployment.
+                    </p>
+                </div>
+
+                <div class="arsenal-card scroll-fade-in scroll-stagger-4">
+                    <div class="arsenal-icon">🧠</div>
+                    <h3
+                        style="font-family: 'Orbitron', sans-serif; font-size: 1.7rem; color: #f0f; margin-bottom: 20px; text-shadow: 0 0 25px #f0f;">
+                        TENSORFLOW</h3>
+                    <p style="font-size: 1.15rem;">Neural networks that predict and neutralize threats before they
+                        emerge.</p>
+                </div>
+
+                <div class="arsenal-card scroll-fade-in scroll-stagger-5">
+                    <div class="arsenal-icon">🔥</div>
+                    <h3
+                        style="font-family: 'Orbitron', sans-serif; font-size: 1.7rem; color: #f0f; margin-bottom: 20px; text-shadow: 0 0 25px #f0f;">
+                        PYTORCH</h3>
+                    <p style="font-size: 1.15rem;">Deep learning framework for cutting-edge AI security solutions.</p>
+                </div>
+
+                <div class="arsenal-card scroll-fade-in scroll-stagger-6">
+                    <div class="arsenal-icon">🐳</div>
+                    <h3
+                        style="font-family: 'Orbitron', sans-serif; font-size: 1.7rem; color: #0ff; margin-bottom: 20px; text-shadow: 0 0 25px #0ff;">
+                        DOCKER</h3>
+                    <p style="font-size: 1.15rem;">Containerized environments for isolated, secure operations.</p>
+                </div>
+
+                <div class="arsenal-card scroll-fade-in scroll-stagger-1">
+                    <div class="arsenal-icon">⚙️</div>
+                    <h3
+                        style="font-family: 'Orbitron', sans-serif; font-size: 1.7rem; color: #0ff; margin-bottom: 20px; text-shadow: 0 0 25px #0ff;">
+                        KUBERNETES</h3>
+                    <p style="font-size: 1.15rem;">Orchestration at scale—managing thousands of attack vectors
+                        simultaneously.</p>
+                </div>
+
+                <div class="arsenal-card scroll-fade-in scroll-stagger-2">
+                    <div class="arsenal-icon">☁️</div>
+                    <h3
+                        style="font-family: 'Orbitron', sans-serif; font-size: 1.7rem; color: #0ff; margin-bottom: 20px; text-shadow: 0 0 25px #0ff;">
+                        AWS</h3>
+                    <p style="font-size: 1.15rem;">Cloud infrastructure with unlimited scalability and global reach.</p>
+                </div>
+
+                <div class="arsenal-card scroll-fade-in scroll-stagger-3">
+                    <div class="arsenal-icon">🍃</div>
+                    <h3
+                        style="font-family: 'Orbitron', sans-serif; font-size: 1.7rem; color: #f0f; margin-bottom: 20px; text-shadow: 0 0 25px #f0f;">
+                        MONGODB</h3>
+                    <p style="font-size: 1.15rem;">NoSQL database for rapid data storage and retrieval at massive scale.
+                    </p>
+                </div>
+
+                <div class="arsenal-card scroll-fade-in scroll-stagger-4">
+                    <div class="arsenal-icon">🐘</div>
+                    <h3
+                        style="font-family: 'Orbitron', sans-serif; font-size: 1.7rem; color: #f0f; margin-bottom: 20px; text-shadow: 0 0 25px #f0f;">
+                        POSTGRESQL</h3>
+                    <p style="font-size: 1.15rem;">Enterprise-grade relational database for complex query operations.
+                    </p>
+                </div>
+
+                <div class="arsenal-card scroll-fade-in scroll-stagger-5">
+                    <div class="arsenal-icon">📊</div>
+                    <h3
+                        style="font-family: 'Orbitron', sans-serif; font-size: 1.7rem; color: #0ff; margin-bottom: 20px; text-shadow: 0 0 25px #0ff;">
+                        GRAPHQL</h3>
+                    <p style="font-size: 1.15rem;">Efficient data querying for lightning-fast intelligence gathering.
+                    </p>
+                </div>
+
+                <div class="arsenal-card scroll-fade-in scroll-stagger-6">
+                    <div class="arsenal-icon">⛓️</div>
+                    <h3
+                        style="font-family: 'Orbitron', sans-serif; font-size: 1.7rem; color: #f0f; margin-bottom: 20px; text-shadow: 0 0 25px #f0f;">
+                        BLOCKCHAIN</h3>
+                    <p style="font-size: 1.15rem;">Immutable, decentralized security for the most critical operations.
+                    </p>
+                </div>
+            </div>
+
+            <p style="margin-top: 80px; font-size: 1.9rem; color: #0ff; text-shadow: 0 0 40px #0ff; font-family: 'Orbitron', sans-serif; text-align: center;"
+                class="scroll-reveal">
+                THESE ARE NOT JUST TOOLS. THESE ARE OUR WEAPONS.
+            </p>
+        </div>
+    </section>
+
+    <!-- TEAM SECTION -->
+    <section id="team">
+        <div class="content">
+            <h2 class="scroll-zoom-in">THE ELITE SIX</h2>
+            <p style="text-align: center; font-size: 1.6rem; margin-bottom: 80px; color: #f0f;" class="scroll-zoom-in">
+                SIX MINDS. ONE MISSION. UNLIMITED POWER.</p>
+
+            <div class="team-grid">
+                <!-- FOUNDER - KOUSHIK BARMAN -->
+                <div class="team-member scroll-fade-in scroll-stagger-1">
+                    <div class="member-front">
+                        <div class="member-photo"
+                            style="background-image: linear-gradient(rgba(0, 255, 255, 0.2), rgba(255, 0, 255, 0.2)), url('koushik.jpeg');"> </div>
+                        <div class="member-name">KOUSHIK BARMAN</div>
+                        <div class="member-role">Founder & Team Leader</div>
+                    </div>
+                    <div class="member-back">
+                        <div class="member-photo-small"
+                            style="background-image: linear-gradient(rgba(0, 255, 255, 0.2), rgba(255, 0, 255, 0.2)), url('koushik2.jpeg');"></div>
+                        <h3>KOUSHIK BARMAN</h3>
+                        <p>AI ML AND BACKEND MASTER</p>
+                        <ul class="skills">
+                            <li>Advanced Penetration Testing</li>
+                            <li>Zero-Day Exploit Discovery</li>
+                            <li>Network Architecture Mastery</li>
+                            <li>Strategic Cyber Warfare</li>
+                            <li>Team Leadership Excellence</li>
+                        </ul>
+                        <a href="mailto:koushik.barman@gmail.com" class="member-gmail">
+                            <span class="gmail-icon">✉️</span>
+                            <span>
+                                <span class="gmail-label">Contact via Gmail</span>
+                                <span class="gmail-address">koushik.barman@leader.com</span>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- MEMBER 2 - ALOK KUMAR -->
+                <div class="team-member scroll-fade-in scroll-stagger-2">
+                    <div class="member-front">
+                        <div class="member-photo"
+                            style="background-image: linear-gradient(rgba(0, 255, 255, 0.2), rgba(255, 0, 255, 0.2)), url('alok.jpeg');"></div>
+                        <div class="member-name">ALOK KUMAR</div>
+                        <div class="member-role">Cryptography Master & CO FOUNDER</div>
+                    </div>
+                    <div class="member-back">
+                        <div class="member-photo-small"
+                            style="background-image: linear-gradient(rgba(0, 255, 255, 0.2), rgba(255, 0, 255, 0.2)), url('alok2.jpeg');"></div>
+                        <h3>ALOK KUMAR</h3>
+                        <p>CRYPTOGRAPHY SPECIALIST</p>
+                        <ul class="skills">
+                            <li>Quantum Cryptography Expert</li>
+                            <li>Military-Grade Encryption</li>
+                            <li>Advanced Code Breaking</li>
+                            <li>Blockchain Security</li>
+                            <li>Post-Quantum Algorithms</li>
+                        </ul>
+                        <a href="mailto:alok.kumar.crypto@gmail.com" class="member-gmail">
+                            <span class="gmail-icon">✉️</span>
+                            <span>
+                                <span class="gmail-label">Contact via Gmail</span>
+                                <span class="gmail-address">alok.kumar.crypto@gmail.com</span>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- MEMBER 3 - ADI RAJ SAH -->
+                <div class="team-member scroll-fade-in scroll-stagger-3">
+                    <div class="member-front">
+                        <div class="member-photo"
+                            style="background-image: linear-gradient(rgba(0, 255, 255, 0.2), rgba(255, 0, 255, 0.2)), url('adi.png');"></div>
+                        <div class="member-name">ADI RAJ SAH</div>
+                        <div class="member-role">Stealth Operations</div>
+                    </div>
+                    <div class="member-back">
+                        <div class="member-photo-small"
+                            style="background-image: linear-gradient(rgba(0, 255, 255, 0.2), rgba(255, 0, 255, 0.2)), url('adi2.jpeg');"></div>
+                        <h3>ADI RAJ SAH</h3>
+                        <p>STEALTH & INFILTRATION</p>
+                        <ul class="skills">
+                            <li>Advanced Social Engineering</li>
+                            <li>OSINT & HUMINT Mastery</li>
+                            <li>Anonymous Operations</li>
+                            <li>Physical Security Bypass</li>
+                            <li>Counter-Surveillance Expert</li>
+                        </ul>
+                        <a href="mailto:adiraj.sah.stealth@gmail.com" class="member-gmail">
+                            <span class="gmail-icon">✉️</span>
+                            <span>
+                                <span class="gmail-label">Contact via Gmail</span>
+                                <span class="gmail-address">adiraj.sah.stealth@gmail.com</span>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- MEMBER 4 - SRIJA SHYAM -->
+                <div class="team-member scroll-fade-in scroll-stagger-4">
+                    <div class="member-front">
+                        <div class="member-photo"
+                            style="background-image: linear-gradient(rgba(0, 255, 255, 0.2), rgba(255, 0, 255, 0.2)), url('srija.jpeg');"></div>
+                        <div class="member-name">SRIJA SHYAM</div>
+                        <div class="member-role">Malware Architect</div>
+                    </div>
+                    <div class="member-back">
+                        <div class="member-photo-small"
+                            style="background-image: linear-gradient(rgba(0, 255, 255, 0.2), rgba(255, 0, 255, 0.2)), url('srija2.jpeg');"></div>
+                        <h3>SRIJA SHYAM</h3>
+                        <p>MALWARE & EXPLOIT SPECIALIST</p>
+                        <ul class="skills">
+                            <li>Reverse Engineering Master</li>
+                            <li>Custom Exploit Development</li>
+                            <li>Binary Analysis Expert</li>
+                            <li>Rootkit Architecture</li>
+                            <li>Anti-Detection Techniques</li>
+                        </ul>
+                        <a href="mailto:srija.shyam.exploit@gmail.com" class="member-gmail">
+                            <span class="gmail-icon">✉️</span>
+                            <span>
+                                <span class="gmail-label">Contact via Gmail</span>
+                                <span class="gmail-address">srija.shyam.exploit@gmail.com</span>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- MEMBER 5 - SIMRAN SONI -->
+                <div class="team-member scroll-fade-in scroll-stagger-5">
+                    <div class="member-front">
+                        <div class="member-photo"
+                            style="background-image: linear-gradient(rgba(0, 255, 255, 0.2), rgba(255, 0, 255, 0.2)), url('simran.jpeg');"></div>
+                        <div class="member-name">SIMRAN SONI</div>
+                        <div class="member-role">Network Sovereign</div>
+                    </div>
+                    <div class="member-back">
+                        <div class="member-photo-small"
+                            style="background-image: linear-gradient(rgba(0, 255, 255, 0.2), rgba(255, 0, 255, 0.2)), url('simran2.jpeg');"></div>
+                        <h3>SIMRAN SONI</h3>
+                        <p>NETWORK ARCHITECTURE</p>
+                        <ul class="skills">
+                            <li>Enterprise Network Design</li>
+                            <li>DDoS Attack & Defense</li>
+                            <li>Wireless Security Master</li>
+                            <li>Cloud Infrastructure Penetration</li>
+                            <li>5G/6G Protocol Analysis</li>
+                        </ul>
+                        <a href="mailto:simran.soni.network@gmail.com" class="member-gmail">
+                            <span class="gmail-icon">✉️</span>
+                            <span>
+                                <span class="gmail-label">Contact via Gmail</span>
+                                <span class="gmail-address">simran.soni.network@gmail.com</span>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- MEMBER 6 - TRISHA DEY -->
+                <div class="team-member scroll-fade-in scroll-stagger-6">
+                    <div class="member-front">
+                        <div class="member-photo"
+                            style="background-image: linear-gradient(rgba(0, 255, 255, 0.2), rgba(255, 0, 255, 0.2)), url('https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500&h=500&fit=crop');">
+                        </div>
+                        <div class="member-name">TRISHA DEY</div>
+                        <div class="member-role">Forensics Legend</div>
+                    </div>
+                    <div class="member-back">
+                        <div class="member-photo-small"
+                            style="background-image: linear-gradient(rgba(0, 255, 255, 0.2), rgba(255, 0, 255, 0.2)), url('https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=250&h=250&fit=crop');">
+                        </div>
+                        <h3>TRISHA DEY</h3>
+                        <p>DIGITAL FORENSICS EXPERT</p>
+                        <ul class="skills">
+                            <li>Advanced Data Recovery</li>
+                            <li>Cyber Crime Investigation</li>
+                            <li>Memory Forensics</li>
+                            <li>Incident Response Leadership</li>
+                            <li>Evidence Chain Management</li>
+                        </ul>
+                        <a href="mailto:trisha.dey.forensics@gmail.com" class="member-gmail">
+                            <span class="gmail-icon">✉️</span>
+                            <span>
+                                <span class="gmail-label">Contact via Gmail</span>
+                                <span class="gmail-address">trisha.dey.forensics@gmail.com</span>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JOURNEY SECTION -->
+    <section id="journey">
+        <div class="content">
+            <h2 class="scroll-zoom-in">OUR JOURNEY</h2>
+            <p style="text-align: center; font-size: 1.4rem; margin-bottom: 60px;" class="scroll-zoom-in">FROM
+                UNDERGROUND TO LEGENDARY</p>
+
+            <div class="timeline">
+                <div class="timeline-item scroll-slide-left">
+                    <div class="timeline-year">2020</div>
+                    <h3>THE GENESIS</h3>
+                    <p>Koushik Barman founded HACKPHILANTHROPY in the depths of the darknet. Three hackers with a dream
+                        to change the world through code and conscience.</p>
+                </div>
+
+                <div class="timeline-item scroll-slide-right">
+                    <div class="timeline-year">2021</div>
+                    <h3>FIRST BLOOD</h3>
+                    <p>Our first major operation: Secured 15 NGO networks across Asia, preventing catastrophic data
+                        breaches. Media called us "The Digital Guardians."</p>
+                </div>
+
+                <div class="timeline-item scroll-slide-left">
+                    <div class="timeline-year">2022</div>
+                    <h3>EXPANDING THE LEGEND</h3>
+                    <p>Team expanded to 6 elite specialists. Launched underground training programs, creating the next
+                        generation of ethical hackers. 500+ students trained.</p>
+                </div>
+
+                <div class="timeline-item scroll-slide-right">
+                    <div class="timeline-year">2023</div>
+                    <h3>GLOBAL RECOGNITION</h3>
+                    <p>Exposed critical vulnerabilities in major banking systems before they could be exploited. Saved
+                        billions. Governments took notice.</p>
+                </div>
+
+                <div class="timeline-item scroll-slide-left">
+                    <div class="timeline-year">2024</div>
+                    <h3>INNOVATION UPRISING</h3>
+                    <p>Released revolutionary open-source security tools. Developed AI-powered threat detection systems
+                        now used by Fortune 500 companies worldwide.</p>
+                </div>
+
+                <div class="timeline-item scroll-slide-right">
+                    <div class="timeline-year">2025-2026</div>
+                    <h3>THE FUTURE IS NOW</h3>
+                    <p>Operating at the bleeding edge of cyber warfare. Protecting democracies. Exposing corruption.
+                        Building the secure digital future humanity deserves.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" style="min-height: 150vh;">
+        <div class="content">
+            <h2 class="scroll-zoom-in">LEGENDARY OPERATIONS</h2>
+            <p style="text-align: center; font-size: 1.4rem; color: #0ff; margin-bottom: 50px;" class="scroll-zoom-in">4
+                KEY PROJECTS ROTATING IN 360° - HOVER TO PAUSE</p>
+
+            <div class="projects-3d-container scroll-fade-in">
+                <div class="projects-carousel">
+                    <div class="project-card-3d">
+                        <h3>PROJECT: SHIELD</h3>
+                        <p>Revolutionary automated penetration testing framework. Open-source. Used by 10,000+ security
+                            professionals globally. Scans networks at lightning speed, identifying vulnerabilities
+                            before attackers can exploit them.</p>
+                    </div>
+                    <div class="project-card-3d">
+                        <h3>PROJECT: GUARDIAN</h3>
+                        <p>AI-powered real-time threat detection deployed in 25 countries. Protected critical
+                            infrastructure from 2,000+ attacks. Uses machine learning to predict and neutralize threats
+                            before they materialize.</p>
+                    </div>
+                    <div class="project-card-3d">
+                        <h3>PROJECT: CIPHER</h3>
+                        <p>Unbreakable encryption for journalists and activists. Protected 50,000+ sensitive
+                            communications. Never cracked. Military-grade security accessible to those who need it most.
+                        </p>
+                    </div>
+                    <div class="project-card-3d">
+                        <h3>PROJECT: PHOENIX</h3>
+                        <p>Legendary disaster recovery platform. Restored data for 100+ organizations. 100% success
+                            rate. Zero data loss. When others fail, Phoenix rises from the ashes.</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="explore-more-btn scroll-zoom-in" id="exploreMoreBtn">EXPLORE MORE PROJECTS</button>
+
+            <!-- EXPANDED PROJECTS -->
+            <div class="expanded-projects" id="expandedProjects">
+                <div class="project-card-static">
+                    <h3>PROJECT: NEXUS</h3>
+                    <p>Quantum-ready network monitoring. Deployed in Fortune 500 companies. Stopped nation-state attacks
+                        before they began.</p>
+                </div>
+                <div class="project-card-static">
+                    <h3>PROJECT: GHOST</h3>
+                    <p>Military-grade privacy OS for whistleblowers. Completely untraceable. Used by Anonymous
+                        worldwide.</p>
+                </div>
+                <div class="project-card-static">
+                    <h3>PROJECT: SENTINEL</h3>
+                    <p>Blockchain security audit platform. Prevented $2 billion in crypto theft through vulnerability
+                        discovery.</p>
+                </div>
+                <div class="project-card-static">
+                    <h3>PROJECT: ORACLE</h3>
+                    <p>Predictive threat intelligence system using AI to forecast cyber attacks before they happen.</p>
+                </div>
+                <div class="project-card-static">
+                    <h3>PROJECT: NEMESIS</h3>
+                    <p>Counter-surveillance framework. Helped expose 15 government surveillance programs violating human
+                        rights.</p>
+                </div>
+                <div class="project-card-static">
+                    <h3>PROJECT: TITAN</h3>
+                    <p>Enterprise-grade firewall system with adaptive AI defense. Blocked 99.9% of all attack attempts.
+                    </p>
+                </div>
+                <div class="project-card-static">
+                    <h3>PROJECT: VORTEX</h3>
+                    <p>Advanced DDoS mitigation platform protecting 500+ websites from sophisticated distributed
+                        attacks.</p>
+                </div>
+                <div class="project-card-static">
+                    <h3>PROJECT: ECLIPSE</h3>
+                    <p>Zero-knowledge authentication system. Enables secure login without storing passwords anywhere.
+                    </p>
+                </div>
+                <div class="project-card-static">
+                    <h3>PROJECT: HYDRA</h3>
+                    <p>Multi-vector penetration testing suite. Simulates 100+ attack scenarios simultaneously.</p>
+                </div>
+                <div class="project-card-static">
+                    <h3>PROJECT: ATLAS</h3>
+                    <p>Global threat intelligence network mapping cyber threats in real-time across 150 countries.</p>
+                </div>
+                <div class="project-card-static">
+                    <h3>PROJECT: ZENITH</h3>
+                    <p>Cloud security scanner detecting misconfigurations in AWS, Azure, and GCP infrastructures.</p>
+                </div>
+                <div class="project-card-static">
+                    <h3>PROJECT: FORGE</h3>
+                    <p>Secure development lifecycle platform. Integrates security testing into every stage of software
+                        development.</p>
+                </div>
+                <div class="project-card-static">
+                    <h3>PROJECT: MATRIX</h3>
+                    <p>Deep learning intrusion detection system. Identifies novel attack patterns with 98% accuracy.</p>
+                </div>
+                <div class="project-card-static">
+                    <h3>PROJECT: PULSE</h3>
+                    <p>Real-time security operations center dashboard. Monitors 10,000+ endpoints simultaneously.</p>
+                </div>
+                <div class="project-card-static">
+                    <h3>PROJECT: APEX</h3>
+                    <p>Advanced malware analysis sandbox. Safely detonates and studies sophisticated threats.</p>
+                </div>
+                <div class="project-card-static">
+                    <h3>PROJECT: SPECTRE</h3>
+                    <p>Stealth reconnaissance toolkit for ethical penetration testing. Leaves zero traces.</p>
+                </div>
+                <div class="project-card-static">
+                    <h3>PROJECT: FORTRESS</h3>
+                    <p>Hardened Linux distribution for maximum security. Used by 50+ government agencies.</p>
+                </div>
+                <div class="project-card-static">
+                    <h3>PROJECT: QUANTUM</h3>
+                    <p>Post-quantum cryptography library preparing systems for the quantum computing era.</p>
+                </div>
+                <div class="project-card-static">
+                    <h3>PROJECT: RADAR</h3>
+                    <p>Asset discovery and vulnerability management platform. Scans entire networks in minutes.</p>
+                </div>
+                <div class="project-card-static">
+                    <h3>PROJECT: AEGIS</h3>
+                    <p>Web application firewall with machine learning. Blocks SQL injection and XSS attacks
+                        automatically.</p>
+                </div>
+                <div class="project-card-static">
+                    <h3>PROJECT: STORM</h3>
+                    <p>Distributed denial of service defense system with predictive capabilities and automated response.
+                    </p>
+                </div>
+                <div class="project-card-static">
+                    <h3>PROJECT: VOLT</h3>
+                    <p>Hardware security module integration platform. Protects cryptographic keys at the chip level.</p>
+                </div>
+                <div class="project-card-static">
+                    <h3>PROJECT: PRISM</h3>
+                    <p>Network traffic analysis tool revealing hidden patterns and anomalies in massive data flows.</p>
+                </div>
+                <div class="project-card-static">
+                    <h3>PROJECT: SHADOW</h3>
+                    <p>Dark web monitoring system tracking threats, leaks, and illicit activities across hidden
+                        networks.</p>
+                </div>
+            </div>
+
+            <p style="text-align: center; font-size: 1.3rem; margin-top: 80px; color: #f0f;" class="scroll-fade-in">
+                28 PROJECTS. MILLIONS PROTECTED. BILLIONS SAVED.
+            </p>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <div class="content scroll-fade-in">
+            <h2>SECURE CONTACT</h2>
+            <p style="text-align: center; font-size: 1.4rem;">NEED ELITE SECURITY? HAVE INTEL? WANT TO COLLABORATE?</p>
+
+            <form class="contact-form" action="https://formsubmit.co/teamhackphilanthropy@gmail.com" method="POST">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_subject" value="New Contact Message - HACKPHILANTHROPY">
+                <input type="hidden" name="_template" value="table">
+
+                <div class="form-group">
+                    <input type="text" name="name" placeholder="YOUR NAME" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" name="email" placeholder="ENCRYPTED EMAIL" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" name="subject" placeholder="SUBJECT">
+                </div>
+                <div class="form-group">
+                    <textarea name="message" rows="6" placeholder="YOUR MESSAGE (ENCRYPTED)" required></textarea>
+                </div>
+                <button type="submit">SEND ENCRYPTED MESSAGE</button>
+            </form>
+
+            <p style="text-align: center; margin-top: 60px; font-size: 1.1rem;">
+                📧 teamhackphilanthropy@gmail.com<br>
+                🔐 PGP: Available on request<br>
+                ⚡ Response: 24-48 hours
+            </p>
+        </div>
+    </section>
+
+    <!-- JOIN US SECTION -->
+    <section id="join">
+        <div class="content scroll-zoom-in" style="text-align: center;">
+            <h2>JOIN THE ELITE</h2>
+            <p style="font-size: 1.6rem; margin-bottom: 50px;">THINK YOU HAVE WHAT IT TAKES?</p>
+
+            <p style="font-size: 1.2rem;">We're not looking for hackers. We're looking for legends in the making. If you
+                can penetrate any system but choose to build instead of destroy, if you have the skills to be dangerous
+                but the heart to be righteous—we want you.</p>
+
+            <div style="margin: 80px 0;">
+                <h3
+                    style="color: #f0f; font-size: 2.2rem; margin-bottom: 50px; font-family: 'Orbitron', sans-serif; text-shadow: 0 0 40px #f0f;">
+                    REQUIREMENTS:</h3>
+                <p style="font-size: 1.3rem; margin: 25px 0;">✓ World-class expertise in at least one security domain
+                </p>
+                <p style="font-size: 1.3rem; margin: 25px 0;">✓ Proven track record of ethical hacking</p>
+                <p style="font-size: 1.3rem; margin: 25px 0;">✓ Unshakeable moral compass</p>
+                <p style="font-size: 1.3rem; margin: 25px 0;">✓ Ability to operate under extreme pressure</p>
+                <p style="font-size: 1.3rem; margin: 25px 0;">✓ Passion for making the world safer</p>
+            </div>
+
+            <button
+                onclick="alert('APPLICATION PORTAL: Send your portfolio, certifications, and statement of purpose to recruit@hackphilanthropy.secure\n\nInclude: Resume, CTF achievements, published research, and why you believe in ethical hacking.')"
+                style="max-width: 600px; margin: 0 auto;">
+                SUBMIT YOUR APPLICATION
+            </button>
+
+            <p
+                style="margin-top: 80px; font-size: 1.6rem; color: #0ff; text-shadow: 0 0 40px #0ff; font-family: 'Orbitron', sans-serif;">
+                "THE FUTURE BELONGS TO THOSE WHO CODE WITH CONSCIENCE."<br>
+                <span style="font-size: 1.2rem; color: #f0f;">— KOUSHIK BARMAN, FOUNDER</span>
+            </p>
+        </div>
+    </section>
+
+    <script>
+        // 3D HACKING DATA STREAMS
+        function create3DDataStreams() {
+            const viz = document.getElementById('hackViz');
+            for (let i = 0; i < 30; i++) {
+                const stream = document.createElement('div');
+                stream.className = 'data-stream';
+                stream.style.left = Math.random() * 100 + '%';
+                stream.style.animationDuration = (2 + Math.random() * 3) + 's';
+                stream.style.animationDelay = Math.random() * 2 + 's';
+                viz.appendChild(stream);
+            }
+        }
+        create3DDataStreams();
+
+        // Hide opening screen after 1.2 seconds
+        setTimeout(() => {
+            document.getElementById('opening-screen').classList.add('hidden');
+            setTimeout(() => {
+                document.getElementById('opening-screen').style.display = 'none';
+                document.querySelector('.nav').classList.add('visible');
+            }, 800);
+        }, 1200);
+
+        // HEXAGON CURSOR ANIMATION
+        const cursorFollower = document.querySelector('.cursor-follower');
+        const cursorDot = document.querySelector('.cursor-dot');
+        let mouseX = 0, mouseY = 0;
+        let followerX = 0, followerY = 0;
+        let dotX = 0, dotY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animateCursor() {
+            followerX += (mouseX - followerX) * 0.12;
+            followerY += (mouseY - followerY) * 0.12;
+            cursorFollower.style.transform = `translate(${followerX - 25}px, ${followerY - 25}px)`;
+
+            dotX += (mouseX - dotX) * 0.25;
+            dotY += (mouseY - dotY) * 0.25;
+            cursorDot.style.transform = `translate(${dotX - 5}px, ${dotY - 5}px)`;
+
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        // Hover effects
+        document.querySelectorAll('a, button, .team-member, .project-card-3d, .arsenal-card').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursorFollower.style.transform = `translate(${followerX - 25}px, ${followerY - 25}px) scale(1.3)`;
+            });
+            el.addEventListener('mouseleave', () => {
+                cursorFollower.style.transform = `translate(${followerX - 25}px, ${followerY - 25}px) scale(1)`;
+            });
+        });
+
+        // PREMIUM SCROLL ANIMATIONS
+        const scrollObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        });
+
+        document.querySelectorAll('.scroll-reveal, .scroll-fade-in, .scroll-slide-left, .scroll-slide-right, .scroll-zoom-in, .scroll-flip, .timeline-item, .team-member').forEach(el => {
+            scrollObserver.observe(el);
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const navHeight = document.querySelector('.nav').offsetHeight;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
+
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // EXPLORE MORE BUTTON
+        document.getElementById('exploreMoreBtn').addEventListener('click', function () {
+            const expandedProjects = document.getElementById('expandedProjects');
+            if (expandedProjects.classList.contains('show')) {
+                expandedProjects.classList.remove('show');
+                this.textContent = 'EXPLORE MORE PROJECTS';
+            } else {
+                expandedProjects.classList.add('show');
+                this.textContent = 'SHOW LESS';
+                setTimeout(() => {
+                    expandedProjects.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
+            }
+        });
+    </script>
+</body>
+
+</html>
